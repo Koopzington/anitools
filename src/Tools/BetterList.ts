@@ -1,6 +1,6 @@
 /* global localStorage */
 
-import { on } from '../commonLib'
+import { htmlToNode, on } from '../commonLib'
 import Columns from '../Columns'
 import Tool from '../Interfaces/Tool'
 import Filters from '../Filters'

@@ -36,9 +36,9 @@ const on = function (wrapperSelector: string, eventName: string, targetSelector:
 }
 
 const htmlToNode = (html) => {
-  const template = document.createElement('template');
-  template.innerHTML = html;
-  const nNodes = template.content.childNodes.length;
+  const template = document.createElement('template')
+  template.innerHTML = html.trim().replace(/\>[\r\n\t ]+\</g, "><")
+  const nNodes = template.content.childNodes.length
   if (nNodes !== 1) {
     throw new Error(
         `html parameter must represent a single node; got ${nNodes}. ` +
