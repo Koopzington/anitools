@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-27
+- Added a new Setting that replaces the table view with a long awaited alternative cover view
+- The table view now remembers in which way the table was sorted previously. That also applies to the order of columns.
+
 ## 2026-10-18
 - Show info on when data was last fetched from AniList
 

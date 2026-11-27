@@ -32,12 +32,18 @@ class Settings extends EventTarget {
       document.querySelector('#use-tag-groups')!,
       () => { this.dispatchEvent(new Event('tag-grouping-updated')) }
     )
+    this.initBooleanSetting(
+      'betterlist-cover-mode',
+      document.querySelector('#betterlist-cover-mode')!,
+      () => { this.dispatchEvent(new Event('betterlist-mode-switched')) }
+    )
     this.initBooleanSetting('use-embeds-for-code-copy', document.querySelector('#use-embeds-for-code-copy')!)
     this.initBooleanSetting('use-native-dropdowns', document.querySelector('#use-native-dropdowns')!)
   }
 
   public shouldGroupTags = (): boolean => localStorage.getItem('settings-use-tag-groups') === 'true'
   public shouldUseEmbedsForCodeCopy = (): boolean => localStorage.getItem('settings-use-embeds-for-code-copy') === 'true'
+  public betterListMode = (): string => localStorage.getItem('settings-betterlist-cover-mode') === 'true' ? 'cover' : 'table'
 
   private readonly initBooleanSetting = (settingName: string, btn: HTMLElement, callback: Function = () => {}) => {
     let localStorageKey = 'settings-' + settingName.split(/(?=[A-Z])/).join('-').toLowerCase()

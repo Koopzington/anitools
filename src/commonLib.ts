@@ -1,3 +1,4 @@
+import { arrow, computePosition, flip, offset, shift } from '@floating-ui/dom'
 import DataTable from 'datatables.net-dt'
 
 const handleResponse = async (response: Response): Promise<any> => {
@@ -63,6 +64,77 @@ const generateHash = async (message): Promise<string> => {
   return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("")
 }
 
+const tooltip = (element: HTMLElement) => {
+  if (! Object.hasOwn(element.dataset, 'tooltip')) {
+    throw new Error('Method called on an element without "data-tooltip" attribute')
+  }
+
+  const t: HTMLDivElement = document.createElement('div')
+  t.classList.add('tooltip')
+  t.innerText = element.dataset.tooltip!
+
+  const arr = document.createElement('div')
+  arr.classList.add('tooltip-arrow')
+  t.insertAdjacentElement('beforeend', arr)
+  element.insertAdjacentElement('afterend', t)
+
+  function update() {
+    computePosition(element, t, {
+      placement: element.dataset.placement ?? 'top',
+      middleware: [
+        offset(6),
+        flip(),
+        shift({padding: 5}),
+        arrow({element: arr}),
+      ],
+    }).then(({x, y, placement, middlewareData}) => {
+      Object.assign(t.style, {
+        left: `${x}px`,
+        top: `${y}px`,
+      })
+
+      // Accessing the data
+      const {x: arrowX, y: arrowY} = middlewareData.arrow;
+    
+      const staticSide = {
+        top: 'bottom',
+        right: 'left',
+        bottom: 'top',
+        left: 'right',
+      }[placement.split('-')[0]];
+    
+      Object.assign(arr.style, {
+        left: arrowX != null ? `${arrowX}px` : '',
+        top: arrowY != null ? `${arrowY}px` : '',
+        right: '',
+        bottom: '',
+        [staticSide]: '-4px',
+      });
+    })
+  }
+
+  function showTooltip() {
+    t.style.display = 'block';
+    update();
+  }
+  
+  function hideTooltip() {
+    t.style.display = '';
+  }
+  
+  // Apply eventlisteners
+  [
+    ['mouseenter', showTooltip],
+    ['mouseleave', hideTooltip],
+    ['focus', showTooltip],
+    ['blur', hideTooltip],
+  ].forEach(([event, listener]) => {
+    element.addEventListener(event, listener);
+  });
+
+  element.classList.add('tooltip-loaded')
+}
+
 const escapeSpecialChars = (input: string): string => {
   return input
     .replaceAll("&", "&amp;")
@@ -77,5 +149,6 @@ export {
   handleResponse,
   htmlToNode,
   generateHash,
+  tooltip,
   escapeSpecialChars
 }

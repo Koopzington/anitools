@@ -340,6 +340,138 @@ span.spoiler {
     display: inherit;
 }
 
+#media-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 1rem;
+}
+
+#media-sort-container {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.media {
+    display: grid;
+    width: 100%;
+    opacity: 1;
+	animation-name: fadeInOpacity;
+	animation-iteration-count: 1;
+	animation-timing-function: ease-in;
+	animation-duration: 500ms;
+}
+
+.media-link {
+    width: 100%;
+    height: auto;
+}
+
+.media-cover {
+    height: 210px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 0.25em;
+}
+
+.media-cover:hover {
+	border-radius: 0.25em 0 0 0.25em;
+}
+
+.media-title {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.media-list-status {
+    display: none;
+    height: 1rem;
+    width: 1rem;
+    border-radius: 50%;
+    position: relative;
+    margin-top: -1.75rem;
+    margin-left: 0.25rem;
+    border: 0.1rem solid #000;
+}
+
+.media-list-status.planning {
+    display: block;
+    background: #f79a63;
+}
+
+.media-list-status.current {
+    display: block;
+    background: #02a9ff;
+}
+
+.media-list-status.completed {
+    display: block;
+    background: #68d639;
+}
+
+@keyframes fadeInOpacity {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+#media-cover-popover {
+  display: block;
+  width: 16rem;
+  min-height: 210px;
+  position: absolute;
+  background: var(--lm-card-bg-color);
+  color: var(--lm-card-text-color);
+  padding: 0.5em;
+  border-radius: 0 4px 4px 0;
+  border: 1px solid var(--lm-border-color);
+}
+
+.dark-mode #media-cover-popover {
+    border: 1px solid var(--dm-border-color);
+}
+
+.popover-content {
+    display: grid;
+    height: 100%;
+}
+
+.popover-first-line {
+    display: flex;
+    justify-content:space-between;
+}
+
+.popover-meanscore {
+    font-weight: bold;
+}
+
+.popover-genres {
+	display: flex;
+    gap: 0.5em;
+    flex-wrap: wrap;
+}
+
+@media (width <= 576px) {
+    #media-container {
+        grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    }
+    .media-cover{
+        height: 160px;
+    }
+
+    #media-cover-popover {
+        display: none;
+    }
+}
+
 /* 
  * There's a white circle behind the notification icon to make the exclamation mark white
  * Yes, that's how it's supposed to be done with FontAwesome
@@ -354,4 +486,55 @@ span.spoiler {
 
 .notification-badge .fa-circle-exclamation {
     color: #f00;
+}
+
+.pill {
+	display: inline-flex;
+	height: var(--button-height);
+	line-height: var(--button-line-height);
+	padding: 0 1rem;
+	text-align: center;
+	white-space: nowrap;
+	cursor: pointer;
+	color: var(--lm-badge-primary-text-color);
+	background-color: var(--lm-badge-primary-bg-color);
+	background-image: var(--lm-badge-primary-bg-image);
+    border: var(--button-border-width) solid var(--lm-badge-primary-border-color);
+    border-radius: var(--button-border-radius);
+	-moz-box-shadow: var(--lm-badge-primary-box-shadow);
+	-webkit-box-shadow: var(--lm-badge-primary-box-shadow);
+	box-shadow: var(--lm-badge-primary-box-shadow);
+}
+
+.dark-mode .pill {
+    color: var(--dm-badge-primary-text-color);
+	background-color: var(--dm-badge-primary-bg-color);
+	background-image: var(--dm-badge-primary-bg-image);
+	border: var(--button-border-width) solid var(--dm-badge-primary-border-color);
+	-moz-box-shadow: var(--dm-badge-primary-box-shadow);
+	-webkit-box-shadow: var(--dm-badge-primary-box-shadow);
+	box-shadow: var(--dm-badge-primary-box-shadow);
+}
+
+.pill span:nth-child(1) {
+	border-right: var(--button-border-width) solid #000;
+    padding-right: 0.4rem;
+}
+.pill span:nth-child(2) {
+	padding-left: 0.4rem;
+}
+
+.pill .remove-sort {
+	height: 14px;
+	width: 14px;
+	color: black;
+	border-radius: 50px;
+	margin: auto 0 auto 0.5rem;
+	font: 14px/1 Arial;
+}
+
+.pill .remove-sort:hover {
+	background: red;
+	color: white;
+    text-decoration: none;
 }
