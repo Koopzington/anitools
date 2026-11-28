@@ -6,7 +6,7 @@ import Tool from '../Interfaces/Tool'
 import Filters from '../Filters'
 import { Api, ConfigColumnDefsSingle } from 'datatables.net'
 import ActivityLister from '../ActivityLister'
-import Settings from 'Settings'
+import Settings from '../Settings'
 import AniList from 'AniList'
 import DataTable from 'datatables.net-dt'
 import AniTools from 'AniTools'
@@ -697,10 +697,14 @@ class BetterList implements Tool {
 
   private readonly copyCodeEventListener: EventListener = async (e) => {
     const media = this.currentPageData.filter((m) => m.id === parseInt(e.target.dataset.id))[0]
+    let title = media.title
+    if (this.Settings.copyCodeLanguage() === 'english') {
+      title = media.titleEngRom
+    }
     if (navigator.clipboard !== undefined) {
       let firstLine = 'https://anilist.co/' + mediaTypeSelect.value.toLowerCase() + '/' + media.id.toString()
       if (!this.Settings.shouldUseEmbedsForCodeCopy()) {
-        firstLine = '[' + media.title + '](' + firstLine + ')'
+        firstLine = '[' + title + '](' + firstLine + ')'
       }
       await navigator.clipboard.writeText(firstLine + '\r\nStart: ' + (media.started ?? 'YYYY-MM-DD') + ' Finish: ' + (media.completed ?? 'YYYY-MM-DD'))
     }

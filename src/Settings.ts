@@ -39,11 +39,13 @@ class Settings extends EventTarget {
     )
     this.initBooleanSetting('use-embeds-for-code-copy', document.querySelector('#use-embeds-for-code-copy')!)
     this.initBooleanSetting('use-native-dropdowns', document.querySelector('#use-native-dropdowns')!)
+    this.initCopyCodeLanguage()
   }
 
   public shouldGroupTags = (): boolean => localStorage.getItem('settings-use-tag-groups') === 'true'
   public shouldUseEmbedsForCodeCopy = (): boolean => localStorage.getItem('settings-use-embeds-for-code-copy') === 'true'
   public betterListMode = (): string => localStorage.getItem('settings-betterlist-cover-mode') === 'true' ? 'cover' : 'table'
+  public copyCodeLanguage = (): string => localStorage.getItem('settings-copy-code-language') ?? 'romaji'
 
   private readonly initBooleanSetting = (settingName: string, btn: HTMLElement, callback: Function = () => {}) => {
     let localStorageKey = 'settings-' + settingName.split(/(?=[A-Z])/).join('-').toLowerCase()
@@ -115,6 +117,19 @@ class Settings extends EventTarget {
       sideBarPositionSelect.value = sidebarPosition
     }
     moveSideBarToRightSide()
+  }
+
+  // Responsible for changing the language used in the "Copy Code" button function
+  private readonly initCopyCodeLanguage = (): void => {
+    const copyCodeLangSelect: HTMLSelectElement = document.querySelector('#copy-code-language')!
+    copyCodeLangSelect.addEventListener('change', () => {
+      localStorage.setItem('settings-copy-code-language', copyCodeLangSelect.value)
+    })
+
+    const copyCodeLang = localStorage.getItem('settings-copy-code-language')
+    if (copyCodeLang !== null) {
+      copyCodeLangSelect.value = copyCodeLang
+    }
   }
 }
 
