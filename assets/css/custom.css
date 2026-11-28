@@ -359,7 +359,7 @@ span.spoiler {
     display: grid;
     width: 100%;
     opacity: 1;
-	animation-name: fadeInOpacity;
+	animation-name: fade-in-opacity;
 	animation-iteration-count: 1;
 	animation-timing-function: ease-in;
 	animation-duration: 500ms;
@@ -414,7 +414,7 @@ span.spoiler {
     background: #68d639;
 }
 
-@keyframes fadeInOpacity {
+@keyframes fade-in-opacity {
 	0% {
 		opacity: 0;
 	}
@@ -463,6 +463,7 @@ span.spoiler {
     #media-container {
         grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
     }
+
     .media-cover{
         height: 160px;
     }
@@ -501,8 +502,6 @@ span.spoiler {
 	background-image: var(--lm-badge-primary-bg-image);
     border: var(--button-border-width) solid var(--lm-badge-primary-border-color);
     border-radius: var(--button-border-radius);
-	-moz-box-shadow: var(--lm-badge-primary-box-shadow);
-	-webkit-box-shadow: var(--lm-badge-primary-box-shadow);
 	box-shadow: var(--lm-badge-primary-box-shadow);
 }
 
@@ -511,8 +510,6 @@ span.spoiler {
 	background-color: var(--dm-badge-primary-bg-color);
 	background-image: var(--dm-badge-primary-bg-image);
 	border: var(--button-border-width) solid var(--dm-badge-primary-border-color);
-	-moz-box-shadow: var(--dm-badge-primary-box-shadow);
-	-webkit-box-shadow: var(--dm-badge-primary-box-shadow);
 	box-shadow: var(--dm-badge-primary-box-shadow);
 }
 
@@ -520,6 +517,7 @@ span.spoiler {
 	border-right: var(--button-border-width) solid #000;
     padding-right: 0.4rem;
 }
+
 .pill span:nth-child(2) {
 	padding-left: 0.4rem;
 }
@@ -527,14 +525,13 @@ span.spoiler {
 .pill .remove-sort {
 	height: 14px;
 	width: 14px;
-	color: black;
+	color: #000;
 	border-radius: 50px;
 	margin: auto 0 auto 0.5rem;
-	font: 14px/1 Arial;
 }
 
 .pill .remove-sort:hover {
-	background: red;
-	color: white;
+	background: #f00;
+	color: #fff;
     text-decoration: none;
 }
