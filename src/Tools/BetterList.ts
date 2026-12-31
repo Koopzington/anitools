@@ -14,6 +14,39 @@ import { mediaTypeSelect, userNameField, loadButton } from '../GlobalElements'
 import { computePosition, flip, shift } from '@floating-ui/dom'
 import { ColumnSort, Media } from 'types'
 
+const enablePageJump = (table: Api<HTMLTableElement>): void => {
+  const jump = (): void => {
+    const { page, pages } = table.page.info()
+    const input = window.prompt(`Jump to page (1–${pages})`, String(page + 1))?.trim()
+    if (input === undefined) return
+
+    const target = Number(input)
+    if (!/^\d+$/.test(input) || target < 1 || target > pages) {
+      window.alert(`Enter a whole page number from 1 to ${pages}.`)
+      return
+    }
+    if (target !== page + 1) table.page(target - 1).draw('page')
+  }
+
+  // DataTables rebuilds the pager on both data changes and column resizing.
+  const addButtons = (): void => {
+    table.table().container().querySelectorAll('.dt-paging span.ellipsis').forEach(gap => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'page-link ellipsis'
+      button.textContent = gap.textContent
+      button.title = 'Jump to page'
+      button.setAttribute('aria-label', button.title)
+      button.setAttribute('aria-controls', table.table().node().id)
+      button.addEventListener('click', jump)
+      gap.replaceWith(button)
+    })
+  }
+  table.on('draw.dt.pageJump column-sizing.dt.pageJump', addButtons)
+  table.one('destroy.dt', () => table.off('.pageJump'))
+  addButtons()
+}
+
 class BetterList implements Tool {
   private readonly Settings: Settings
   private readonly Filters: Filters
@@ -661,6 +694,7 @@ class BetterList implements Tool {
     // If the id was static it would cause errors when changing media types
     this.tableElement!.id = 'betterlist-' + mediaTypeSelect.value
     this.table = new DataTable(this.tableElement!, options)
+    enablePageJump(this.table)
 
     // Let DataTables update the completion and total count info on top of the table
     this.table.on('xhr.dt', this.statsHandler)
